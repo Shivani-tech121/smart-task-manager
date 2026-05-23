@@ -1,0 +1,31 @@
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Edit Task</h1>
+
+<form method="POST">
+
+    <label>Title:</label><br>
+    <input type="text" name="title" value="{{ task.title }}"><br><br>
+
+    <label>Description:</label><br>
+    <input type="text" name="description" value="{{ task.description }}"><br><br>
+    
+    <label>Priority:</label><br>
+    <input type="text" name="priority" value="{{ task.priority }}"><br><br>
+    
+    <label>Status:</label><br>
+    <input type="text" name="status" value="{{ task.status }}"><br><br>
+    
+    <label>Created Date:</label><br>
+    <input type="date" name="created_date" value="{{ task.created_date }}"><br><br>
+    
+    <button type="submit">Update Task</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Task Analytics</h1>
+
+<p>Total Tasks: {{ total_tasks }}</p>
+
+<p>Completed Tasks: {{ completed_tasks }}</p>
+
+<p>Pending Tasks: {{ pending_tasks }}</p>
+
+<p>Completion Percentage: {{ completion_percentage }}%</p>
+
+<a href="/dashboard">Back</a>
+
+</body>
+</html>

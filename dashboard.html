@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h1>Welcome to Smart Task Manager Dashboard</h1>
+
+<a href="/add-task">Add Task</a>
+<a href="/logout">Logout</a>
+<a href="/analytics">Analytics</a>
+<form method="GET">
+    <input type="text" name="search" placeholder="Search tasks">
+    <button type="submit">Search</button>
+</form>
+
+
+<h2>Your Tasks</h2>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            <b>{{ task.title }}</b><br>
+
+            Description: {{ task.description }}<br>
+
+            Priority: {{ task.priority }}<br>
+
+            Status: {{ task.status }}<br>
+
+            Created Date: {{ task.created_date }}
+
+
+            <a href="/edit-task/{{ task.id }}">Edit</a>
+
+            <a href="/delete-task/{{ task.id }}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+
+<script>
+    var socket = io();
+
+    socket.send("User Connected");
+</script>
+
+</body>
+</html>
